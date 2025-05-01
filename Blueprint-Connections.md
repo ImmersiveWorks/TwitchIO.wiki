@@ -65,9 +65,13 @@ For simple implementations that are only interacting with Twitch chat directly, 
 
 ![Authenticating with Twitch](./assets/authentication.png "Authenticating with Twitch")
 
-### Sidebar: Has Valid Authentication Tokens
+### Sidebar: Has CorrectlyScopedTokens
 
-An additional node that exists is the `HasValidAuthenticationTokens` method that returns whether a valid Chat and Event token is cached on the user's system. This node exists to allow users to bypass full authentication with Twitch and connect directly by using the cached tokens if they are deemed as valid based on the previously configured scopes.
+An additional node that exists is `HasCorrectlyScopedTokens` which returns whether Chat and/or Event tokens are **a)** cached on the user's system and **b)** have the right scopes for the current configuration. This node exists to allow users to bypass full authentication with Twitch and connect directly by using the cached tokens if they are deemed as valid based on the configured scopes at the time of calling.
+
+### Sidebar: Revoking Authentication
+
+In some instances, you may wish to revoke cached authentication tokens. This may be due to the user unlinking their Twitch account or any other number of reasons. To do so, you can use one of the `Revoke` nodes (there are three to choose from, as with authenticating), which will invalidate the relevant token(s) with Twitch and delete them from the cache, forcing the user to actively re-authenticate the next time an authentication node is triggered.
 
 ## Connecting to Twitch
 
@@ -81,7 +85,10 @@ Due to the fact that the application needs to know the required scopes when obta
 
 ## Disconnecting from Twitch
 
-The final step of your C++ class is to ensure that the connection to Twitch is removed by disconnecting once you have finished interacting with Twitch.
+The final step of your Blueprint is to ensure that the connection to Twitch is removed by disconnecting once you have finished interacting with Twitch.
+
+> [!TIP]
+> TwitchIO handles disconnection internally when the wrapper object is destroyed, so this node is only needed for those that want to fine-tune the timing of the disconnection.
 
 ![Stopping TwitchIO](./assets/end_state.png "Stopping TwitchIO")  
 

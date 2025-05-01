@@ -6,7 +6,7 @@
 - **[EventSub](#eventsub)**
     - [Direct Implementation](#direct-implementation)
     - [Custom Event](#custom-event)
-- **[API](#api)
+- **[API](#api)**
     - [Additional Scopes](#additional-scopes)
     - [Accessing the API](#accessing-the-api)
 

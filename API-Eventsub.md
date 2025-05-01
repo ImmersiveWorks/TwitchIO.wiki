@@ -103,7 +103,7 @@ None
 ![Node](./assets/events/chat_message.png "Node")
 ```cpp
 Twitch->EventSub->OnChatMessage(
-    const FString& ChannelName,
+    const EMode& Listener, const FString& ChannelName,
     const TFunction<void(const FChatMessageEvent& Notification)>& OnReceived,
     const TFunction<void()>& OnEstablished,
     const TFunction<void(const FString& Error)>& OnFailed
@@ -111,9 +111,10 @@ Twitch->EventSub->OnChatMessage(
 ```
 
 **Input Parameters**
-| Parameter   | Type    | Example Value |
-| ----------- | ------- | ------------- |
-| ChannelName | FString | "TTimeGaming_" |
+| Parameter   | Type    | Example Value    |
+| ----------- | ------- | ---------------- |
+| Listener    | EMode   | EMode::Chatter   |
+| ChannelName | FString | "ImmersiveWorks" |
 
 **Notification Data**
 | Argument                        | Type       |
@@ -176,7 +177,7 @@ Twitch->EventSub->OnChatMessage(
 ![Node](./assets/events/chat_command.png "Node")
 ```cpp
 Twitch->EventSub->OnChatCommand(
-    const FString& ChannelName,
+    const EMode& Listener, const FString& ChannelName,
     const TFunction<void(const FChatCommandEvent& Notification)>& OnReceived,
     const TFunction<void()>& OnEstablished,
     const TFunction<void(const FString& Error)>& OnFailed
@@ -184,9 +185,10 @@ Twitch->EventSub->OnChatCommand(
 ```
 
 **Input Parameters**
-| Parameter   | Type    | Example Value |
-| ----------- | ------- | ------------- |
-| ChannelName | FString | "TTimeGaming_" |
+| Parameter   | Type    | Example Value    |
+| ----------- | ------- | ---------------- |
+| Listener    | EMode   | EMode::Chatter   |
+| ChannelName | FString | "ImmersiveWorks" |
 
 **Notification Data**
 | Argument                        | Type       |

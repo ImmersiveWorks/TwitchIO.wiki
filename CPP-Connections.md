@@ -109,9 +109,13 @@ void AMyTestActor::EndPlay(const EEndPlayReason::Type EndPlayReason)
 }
 ```
 
-### Sidebar: Has Valid Authentication Tokens
+### Sidebar: Has Correctly Scoped Tokens
 
-An additional tool that exists in the `TwitchManager` class is the `HasValidAuthenticationTokens` method that returns whether a valid Chat and Event token is cached on the user's system. This method exists to allow users to bypass full authentication with Twitch and connect directly by using the cached tokens if they are deemed as valid based on the previously configured scopes.
+An additional tool that exists in the `TwitchManager` class is the `HasCorrectlyScopedTokens` method that returns whether Chat and/or Event tokens are **a)** cached on the user's system and **b)** have the right scopes for the current configuration. This method exists to allow users to bypass full authentication with Twitch and connect directly by using the cached tokens if they are deemed as valid based on the configured scopes at the time of calling.
+
+### Sidebar: Revoking Authentication
+
+In some instances, you may wish to revoke cached authentication tokens. This may be due to the user unlinking their Twitch account or any other number of reasons. To do so, you can use one of the `Revoke` methods in the `TwitchManager` class (there are three to choose from, as with authenticating), which will invalidate the relevant token(s) with Twitch and delete them from the cache, forcing the user to actively re-authenticate the next time an authentication node is triggered.
 
 ## Connecting to Twitch
 
@@ -248,7 +252,8 @@ void AMyTestActor::EndPlay(const EEndPlayReason::Type EndPlayReason)
 ```
 
 > [!NOTE]
-> `Twitch` is assigned to `nullptr` as the final line of the code to ensure that the SharedPtr reference is garbage collected.
+> `Twitch` is assigned to `nullptr` as the final line of the code to ensure that the SharedPtr reference is garbage collected.  
+> TwitchIO handles disconnection internally at the assignment of `Twitch` to `nullptr`, so the `Disconnect()` call is only needed for those that want to fine-tune the timing of the disconnection.
 
 ## Preparing Required Scopes
 

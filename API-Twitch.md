@@ -21,7 +21,7 @@
 ![Node](./assets/api/send_chat_message.png "Node")
 ```cpp
 Twitch->API->Chat->SendChatMessage(
-    const EChatSender& Sender,
+    const EMode& Sender,
     const FString& ChannelID,
     const FString& Message,
     const TFunction<void(const FSendChatMessageResult& Notification)>& OnSuccess,
@@ -32,7 +32,7 @@ Twitch->API->Chat->SendChatMessage(
 **Input Parameters**
 | Parameter | Type        | Example Value            |
 | --------- | ----------- | ------------------------ |
-| Sender    | EChatSender | EChatSender::Broadcaster |
+| Sender    | EMode       | EMode::Broadcaster       |
 | ChannelID | FString     | "12345678"               |
 | Message   | FString     | "Hi from TwitchIO!"      |
 
@@ -156,6 +156,7 @@ Twitch->API->Raids->StartRaid(
 ![Node](./assets/api/get_users.png "Node")
 ```cpp
 Twitch->API->Users->GetUsers(
+    const EMode& Identifier,
     const TArray<FString>& ChannelIDs,
     const TArray<FString>& ChannelNames,
     const TFunction<void(const FUsersData& Notification)>& OnSuccess,
@@ -164,10 +165,11 @@ Twitch->API->Users->GetUsers(
 ```
 
 **Input Parameters**
-| Parameter    | Type        | Example Value   |
-| ------------ | ----------- | --------------- |
-| ChannelIDs   | FString[]   | ["12345678"]    |
-| ChannelNames | FString[]   | ["TTimeGaming_"] |
+| Parameter    | Type        | Example Value      |
+| ------------ | ----------- | ------------------ |
+| Identifier   | EMode       | EMode::Chatter     |
+| ChannelIDs   | FString[]   | ["12345678"]       |
+| ChannelNames | FString[]   | ["ImmersiveWorks"] |
 
 **[Notification Data](https://dev.twitch.tv/docs/api/reference/#get-users)**  
 | Argument                | Type        |
