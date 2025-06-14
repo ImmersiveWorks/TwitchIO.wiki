@@ -885,30 +885,32 @@ Twitch->EventSub->OnHypeTrainBegin(
 None
 
 **Notification Data**
-| Argument               | Type       |
-| ---------------------- | ---------- |
-| id                     | FString    |
-| broadcaster_user_id    | FString    |
-| broadcaster_user_name  | FString    |
-| broadcaster_user_login | FString    |
-| total                  | int        |
-| progress               | int        |
-| goal                   | int        |
-| top_contributions      | *object[]* |
-| &emsp;user_id          | FString    |
-| &emsp;user_name        | FString    |
-| &emsp;user_login       | FString    |
-| &emsp;type             | FString    |
-| &emsp;total            | int        |
-| last_contribution      | *object*   |
-| &emsp;user_id          | FString    |
-| &emsp;user_name        | FString    |
-| &emsp;user_login       | FString    |
-| &emsp;type             | FString    |
-| &emsp;total            | int        |
-| level                  | int        |
-| started_at             | FString    |
-| expires_at             | FString    |
+| Argument                     | Type       |
+| ---------------------------- | ---------- |
+| id                           | FString    |
+| broadcaster_user_id          | FString    |
+| broadcaster_user_name        | FString    |
+| broadcaster_user_login       | FString    |
+| total                        | int        |
+| progress                     | int        |
+| goal                         | int        |
+| top_contributions            | *object[]* |
+| &emsp;user_id                | FString    |
+| &emsp;user_name              | FString    |
+| &emsp;user_login             | FString    |
+| &emsp;type                   | FString    |
+| &emsp;total                  | int        |
+| level                        | int        |
+| all_time_high_total          | int        |
+| all_time_high_level          | int        |
+| started_at                   | FString    |
+| expires_at                   | FString    |
+| type                         | FString    |
+| is_shared_train              | bool       |
+| shared_train_participants    | *object[]* |
+| &emsp;broadcaster_user_id    | FString    |
+| &emsp;broadcaster_user_login | FString    |
+| &emsp;broadcaster_user_name  | FString    |
 
 ### Hype Train Progress
 ![Node](./assets/events/hype_train_progress.png "Node")
@@ -924,30 +926,30 @@ Twitch->EventSub->OnHypeTrainProgress(
 None
 
 **Notification Data**
-| Argument               | Type       |
-| ---------------------- | ---------- |
-| id                     | FString    |
-| broadcaster_user_id    | FString    |
-| broadcaster_user_name  | FString    |
-| broadcaster_user_login | FString    |
-| total                  | int        |
-| progress               | int        |
-| goal                   | int        |
-| top_contributions      | *object[]* |
-| &emsp;user_id          | FString    |
-| &emsp;user_name        | FString    |
-| &emsp;user_login       | FString    |
-| &emsp;type             | FString    |
-| &emsp;total            | int        |
-| last_contribution      | *object*   |
-| &emsp;user_id          | FString    |
-| &emsp;user_name        | FString    |
-| &emsp;user_login       | FString    |
-| &emsp;type             | FString    |
-| &emsp;total            | int        |
-| level                  | int        |
-| started_at             | FString    |
-| expires_at             | FString    |
+| Argument                     | Type       |
+| ---------------------------- | ---------- |
+| id                           | FString    |
+| broadcaster_user_id          | FString    |
+| broadcaster_user_name        | FString    |
+| broadcaster_user_login       | FString    |
+| total                        | int        |
+| progress                     | int        |
+| goal                         | int        |
+| top_contributions            | *object[]* |
+| &emsp;user_id                | FString    |
+| &emsp;user_name              | FString    |
+| &emsp;user_login             | FString    |
+| &emsp;type                   | FString    |
+| &emsp;total                  | int        |
+| level                        | int        |
+| started_at                   | FString    |
+| expires_at                   | FString    |
+| type                         | FString    |
+| is_shared_train              | bool       |
+| shared_train_participants    | *object[]* |
+| &emsp;broadcaster_user_id    | FString    |
+| &emsp;broadcaster_user_login | FString    |
+| &emsp;broadcaster_user_name  | FString    |
 
 ### Hype Train End
 ![Node](./assets/events/hype_train_end.png "Node")
@@ -963,23 +965,29 @@ Twitch->EventSub->OnHypeTrainEnd(
 None
 
 **Notification Data**
-| Argument               | Type       |
-| ---------------------- | ---------- |
-| id                     | FString    |
-| broadcaster_user_id    | FString    |
-| broadcaster_user_name  | FString    |
-| broadcaster_user_login | FString    |
-| total                  | int        |
-| top_contributions      | *object[]* |
-| &emsp;user_id          | FString    |
-| &emsp;user_name        | FString    |
-| &emsp;user_login       | FString    |
-| &emsp;type             | FString    |
-| &emsp;total            | int        |
-| level                  | int        |
-| started_at             | FString    |
-| ended_at               | FString    |
-| cooldown_ends_at       | FString    |
+| Argument                     | Type       |
+| ---------------------------- | ---------- |
+| id                           | FString    |
+| broadcaster_user_id          | FString    |
+| broadcaster_user_name        | FString    |
+| broadcaster_user_login       | FString    |
+| total                        | int        |
+| top_contributions            | *object[]* |
+| &emsp;user_id                | FString    |
+| &emsp;user_name              | FString    |
+| &emsp;user_login             | FString    |
+| &emsp;type                   | FString    |
+| &emsp;total                  | int        |
+| level                        | int        |
+| started_at                   | FString    |
+| ended_at                     | FString    |
+| cooldown_ends_at             | FString    |
+| type                         | FString    |
+| is_shared_train              | bool       |
+| shared_train_participants    | *object[]* |
+| &emsp;broadcaster_user_id    | FString    |
+| &emsp;broadcaster_user_login | FString    |
+| &emsp;broadcaster_user_name  | FString    |
 
 ## Charity Campaign Events
 
